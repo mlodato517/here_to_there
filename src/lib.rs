@@ -48,6 +48,14 @@ mod tests {
         assert_eq!(expected, actual);
     }
 
+    #[test]
+    fn horizontal_line() {
+        let expected = &[(0, 0), (1, 0), (2, 0), (3, 0)][..];
+        let actual = pixels(3, 0);
+
+        assert_eq!(expected, actual)
+    }
+
     // TODO Make this work
     // quickcheck! {
     //     fn symmetry(x: u8, y: u8) -> bool {
