@@ -1,3 +1,8 @@
+pub trait Canvas {
+    fn write_pixel();
+    fn flush();
+}
+
 // TODO Iterator?
 pub fn pixels(x1: u64, y1: u64) -> Vec<(u64, u64)> {
     // TODO Don't assume drawing from origin
