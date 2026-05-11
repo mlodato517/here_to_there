@@ -1,5 +1,7 @@
 //! Bill Gates Rulez
 
+use here_to_there::{Canvas, Point, StdOutCanvas};
+
 fn main() {
     draw_line(1, 2, '█');
     draw_line(2, 1, '#');
@@ -9,21 +11,7 @@ fn main() {
 }
 
 fn draw_line(x: u64, y: u64, display_char: char) {
-    let pixels = here_to_there::pixels(x, y);
-
-    let mut current_row = 0;
-    let mut current_col = 0;
-    for (x, y) in pixels {
-        if y != current_row {
-            println!();
-            current_row = y;
-            current_col = 0;
-        }
-        for _ in 0..(x - current_col) {
-            print!(" ");
-        }
-        current_col = x + 1;
-        print!("{display_char}");
-    }
-    println!();
+    let mut canvas = StdOutCanvas::new(display_char);
+    here_to_there::draw_line(&mut canvas, Point { x, y });
+    canvas.flush();
 }
