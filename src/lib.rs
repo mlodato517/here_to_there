@@ -1,3 +1,14 @@
+// TODOs:
+//
+// 1) Draw Triangles
+// 2) draw_line() not just from origin
+// 3) draw_line() Handle infinite slope
+// 4) draw_line() Handle negative slope
+// 5) Figure out quickcheck
+// 6) Other canvas, like curses
+// 7) Optimize draw_line()
+// 8) 3D Graphics
+
 #[derive(Debug, PartialEq)]
 pub struct Point {
     pub x: u64,
@@ -53,12 +64,9 @@ impl Canvas for StdOutCanvas {
 }
 
 pub fn draw_line<C: Canvas>(canvas: &mut C, point1: Point) {
-    // TODO Don't assume drawing from origin
     let x0 = 0;
     let y0 = 0;
 
-    // TODO Handle infinite slope
-    // TODO Handle negative slope
     let slope = point1.y as f64 / point1.x as f64;
     let b = 0.0;
 
@@ -128,7 +136,6 @@ mod tests {
         assert_eq!(expected.as_slice(), canvas.points)
     }
 
-    // TODO Make this work
     // quickcheck! {
     //     fn symmetry(x: u8, y: u8) -> bool {
     //         if  x == 0 {
