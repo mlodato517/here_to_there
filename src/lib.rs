@@ -1,12 +1,13 @@
 // TODOs:
 //
-// 1) Draw Triangles
-// 2) draw_line() Handle infinite slope
-// 3) draw_line() Handle negative slope
+// 1) draw_line() Handle infinite slope
+// 2) draw_line() Handle horizontal-ish and vertical-ish positive and negative slopes
+// 3) Draw Triangles
 // 4) Figure out quickcheck
 // 5) Other canvas, like curses
 // 6) Optimize draw_line()
 // 7) 3D Graphics
+// 8) Evaluate draw_line() order for ergonomics/perf
 
 #[derive(Debug, PartialEq)]
 pub struct Point {
@@ -72,6 +73,8 @@ pub fn draw_line<C: Canvas>(canvas: &mut C, point0: Point, point1: Point) {
     let b = y0 as f64 - x0 as f64 * slope;
 
     if slope <= 1.0 {
+        todo!("If we're drawing a horizontal line, we prefer drawing left-to-right.");
+
         // Drawing a more horizontal line. Test intersection with vertical lines.
         // y = mx + b
         // This is essentially setting the x value and calculating the y value.
@@ -83,6 +86,8 @@ pub fn draw_line<C: Canvas>(canvas: &mut C, point0: Point, point1: Point) {
             canvas.write_pixel(point);
         }
     } else {
+        todo!("If we're drawing a vertical line, we prefer drawing top-to-bottom.");
+
         // Drawing a more vertical line. Test intersection with horizontal lines.
         // x = (y - b) / m
         // This is essentially setting the y value and calculating the x value.

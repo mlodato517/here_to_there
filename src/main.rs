@@ -10,6 +10,8 @@ fn main() {
     draw_line((0, 1), (3, 1), '5');
 
     draw_line((1, 1), (2, 2), '6');
+
+    draw_line((2, 2), (1, 1), '7');
 }
 
 fn draw_line(point0: impl Into<Point>, point1: impl Into<Point>, display_char: char) {
