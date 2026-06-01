@@ -1,19 +1,19 @@
 // TODOs:
 //
 // 1) Draw Triangles
-// 2) draw_line() not just from origin
-// 3) draw_line() Handle infinite slope
-// 4) draw_line() Handle negative slope
-// 5) Figure out quickcheck
-// 6) Other canvas, like curses
-// 7) Optimize draw_line()
-// 8) 3D Graphics
+// 2) draw_line() Handle infinite slope
+// 3) draw_line() Handle negative slope
+// 4) Figure out quickcheck
+// 5) Other canvas, like curses
+// 6) Optimize draw_line()
+// 7) 3D Graphics
 
 #[derive(Debug, PartialEq)]
 pub struct Point {
     pub x: u64,
     pub y: u64,
 }
+
 impl From<(u64, u64)> for Point {
     fn from((x, y): (u64, u64)) -> Self {
         Self { x, y }
@@ -29,6 +29,7 @@ pub struct StdOutCanvas {
     display_char: char,
     points: Vec<Point>,
 }
+
 impl StdOutCanvas {
     pub fn new(display_char: char) -> Self {
         Self {
@@ -63,12 +64,12 @@ impl Canvas for StdOutCanvas {
     }
 }
 
-pub fn draw_line<C: Canvas>(canvas: &mut C, point1: Point) {
-    let x0 = 0;
-    let y0 = 0;
+pub fn draw_line<C: Canvas>(canvas: &mut C, point0: Point, point1: Point) {
+    let Point { x: x0, y: y0 } = point0;
+    let Point { x: x1, y: y1 } = point1;
 
-    let slope = point1.y as f64 / point1.x as f64;
-    let b = 0.0;
+    let slope = (y1 - y0) as f64 / (x1 - x0) as f64;
+    let b = y0 as f64 - x0 as f64 * slope;
 
     if slope <= 1.0 {
         // Drawing a more horizontal line. Test intersection with vertical lines.
@@ -113,7 +114,7 @@ mod tests {
     fn handles_one_thing_chris_came_up_with_on_that_call() {
         let mut canvas = BufferCanvas::default();
         let expected = [(0, 0), (1, 0), (2, 1), (3, 1)].map(Point::from);
-        draw_line(&mut canvas, Point { x: 3, y: 1 });
+        draw_line(&mut canvas, Point { x: 0, y: 0 }, Point { x: 3, y: 1 });
 
         assert_eq!(expected.as_slice(), canvas.points);
     }
@@ -122,7 +123,7 @@ mod tests {
     fn symmetry_with_the_last_one_because_we_only_have_ten_minutes_left() {
         let mut canvas = BufferCanvas::default();
         let expected = [(0, 0), (0, 1), (1, 2), (1, 3)].map(Point::from);
-        draw_line(&mut canvas, Point { x: 1, y: 3 });
+        draw_line(&mut canvas, Point { x: 0, y: 0 }, Point { x: 1, y: 3 });
 
         assert_eq!(expected.as_slice(), canvas.points);
     }
@@ -131,7 +132,16 @@ mod tests {
     fn horizontal_line() {
         let mut canvas = BufferCanvas::default();
         let expected = [(0, 0), (1, 0), (2, 0), (3, 0)].map(Point::from);
-        draw_line(&mut canvas, Point { x: 3, y: 0 });
+        draw_line(&mut canvas, Point { x: 0, y: 0 }, Point { x: 3, y: 0 });
+
+        assert_eq!(expected.as_slice(), canvas.points)
+    }
+
+    #[test]
+    fn correctly_draws_horizontal_line_from_not_origin() {
+        let mut canvas = BufferCanvas::default();
+        let expected = [(1, 2), (2, 2), (3, 2)].map(Point::from);
+        draw_line(&mut canvas, Point { x: 1, y: 2 }, Point { x: 3, y: 2 });
 
         assert_eq!(expected.as_slice(), canvas.points)
     }
